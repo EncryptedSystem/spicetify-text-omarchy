@@ -29,6 +29,11 @@ curl -fsSL -o "$HOOK_FILE" "$REPO_RAW/10-spotify-text.sh"
 chmod +x "$HOOK_FILE"
 info "Installed hook: $HOOK_FILE"
 
+mkdir -p "$HOME/.local/bin"
+curl -fsSL -o "$HOME/.local/bin/spotify-text" "$REPO_RAW/spotify-text"
+chmod +x "$HOME/.local/bin/spotify-text"
+info "Installed command: ~/.local/bin/spotify-text"
+
 info "Applying theme now..."
 bash "$HOOK_FILE"
 
@@ -36,10 +41,11 @@ cat << 'EOF'
 
 Done! Spotify now follows your Omarchy theme (reapplies on every `omarchy theme set`).
 
-Toggle:
-  thpm disable spotify-text   # or: mv 10-spotify-text.sh{,.sample} in the hooks dir
-  thpm enable spotify-text
-  (after disabling, run `spicetify restore` to untheme Spotify)
+Toggle any time:
+  spotify-text disable    # back to stock Spotify
+  spotify-text enable     # re-theme
+  spotify-text status
+  spotify-text uninstall  # remove everything
 
 Note: don't install themes through the spicetify Marketplace app — it pins
 current_theme=marketplace and overrides local themes like this one.

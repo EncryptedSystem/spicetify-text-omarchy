@@ -10,7 +10,7 @@ A single Omarchy `theme-set` hook regenerates the theme's color scheme from
 
 ## Requirements
 
-- Omarchy (any install — [thpm](https://github.com/OldJobobo/theme-hook-plugin-manager) is optional)
+- Omarchy
 - [spicetify](https://spicetify.app/docs/getting-started) set up for your Spotify install
 
 ## Install
@@ -20,42 +20,27 @@ curl -fsSL https://raw.githubusercontent.com/EncryptedSystem/spicetify-text-omar
 ```
 
 That's it. The installer drops one hook into
-`~/.config/omarchy/hooks/theme-set.d/10-spotify-text.sh`, downloads the text
-theme's `user.css`, and applies it immediately.
-
-If the thpm bundled `spotify` plugin is enabled, the installer disables it —
-both would fight over spicetify's `current_theme`.
+`~/.config/omarchy/hooks/theme-set.d/10-spotify-text.sh`, installs the
+`spotify-text` command, downloads the text theme's `user.css`, and applies it
+immediately.
 
 ## Toggle on/off
 
-With thpm:
-
 ```sh
-thpm disable spotify-text
-thpm enable spotify-text
+spotify-text disable   # stop syncing and restore stock Spotify
+spotify-text enable    # re-theme with the current Omarchy theme
+spotify-text status
 ```
 
-Without thpm (same effect):
-
-```sh
-mv ~/.config/omarchy/hooks/theme-set.d/10-spotify-text.sh{,.sample}   # off
-mv ~/.config/omarchy/hooks/theme-set.d/10-spotify-text.sh{.sample,}  # on
-```
-
-Disabling stops future theme syncs; to also untheme Spotify right away:
-
-```sh
-spicetify restore
-```
-
-(Don't use `spicetify restore backup apply` here — that chain re-applies the
-theme at the end. It's for refreshing after Spotify updates, not untheming.)
+Restart Spotify after toggling if it's running.
 
 ## Uninstall
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/EncryptedSystem/spicetify-text-omarchy/main/uninstall.sh | bash
+spotify-text uninstall
 ```
+
+(or `curl -fsSL https://raw.githubusercontent.com/EncryptedSystem/spicetify-text-omarchy/main/uninstall.sh | bash`)
 
 ## Notes
 

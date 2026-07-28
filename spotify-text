@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# spotify-text — toggle Omarchy-synced Spotify theming (spicetify-text-omarchy).
+
+set -u
+
+HOOK_DIR="$HOME/.config/omarchy/hooks/theme-set.d"
+HOOK="$HOOK_DIR/10-spotify-text.sh"
+
+usage() {
+    cat << 'EOF'
+Usage: spotify-text <command>
+
+Commands:
+  enable      Turn theming on and apply the current Omarchy theme now
+  disable     Turn theming off and restore stock Spotify
+  status      Show whether theming is on or off
+  uninstall   Remove the hook, the text theme, and this command
+EOF
+    exit 1
+}
+
+case "${1:-}" in
+    enable)
+        [ -f "$HOOK.sample" ] && mv "$HOOK.sample" "$HOOK"
+        if [ ! -f "$HOOK" ]; then
+            echo "spotify-text: hook not installed (expected $HOOK)" >&2
+            exit 1
+        fi
+        chmod +x "$HOOK"
+        bash "$HOOK"
+        ;;
+    disable)
+        [ -f "$HOOK" ] && mv "$HOOK" "$HOOK.sample"
+        if command -v spicetify >/dev/null 2>&1; then
+            spicetify restore > /dev/null 2>&1 || true
+        fi
+        echo "Disabled — Spotify restored to stock. Restart Spotify if it is running."
+        ;;
+    status)
+        if [ -f "$HOOK" ]; then
+            echo "enabled ($HOOK)"
+        elif [ -f "$HOOK.sample" ]; then
+            echo "disabled ($HOOK.sample)"
+        else
+            echo "not installed"
+            exit 1
+        fi
+        ;;
+    uninstall)
+        rm -f "$HOOK" "$HOOK.sample"
+        rm -rf "$HOME/.config/spicetify/Themes/text"
+        if command -v spicetify >/dev/null 2>&1; then
+            spicetify config current_theme "" color_scheme "" > /dev/null 2>&1 || true
+            spicetify restore > /dev/null 2>&1 || true
+        fi
+        rm -f "$HOME/.local/bin/spotify-text"
+        echo "spicetify-text-omarchy removed; Spotify restored to stock."
+        ;;
+    *)
+        usage
+        ;;
+esac
