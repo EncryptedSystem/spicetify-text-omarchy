@@ -39,7 +39,7 @@ Done! Spotify now follows your Omarchy theme (reapplies on every `omarchy theme 
 Toggle:
   thpm disable spotify-text   # or: mv 10-spotify-text.sh{,.sample} in the hooks dir
   thpm enable spotify-text
-  (after disabling, run `spicetify restore backup apply` to untheme Spotify)
+  (after disabling, run `spicetify restore` to untheme Spotify)
 
 Note: don't install themes through the spicetify Marketplace app — it pins
 current_theme=marketplace and overrides local themes like this one.

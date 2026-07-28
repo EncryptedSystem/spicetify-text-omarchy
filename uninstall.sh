@@ -11,7 +11,7 @@ rm -rf "$HOME/.config/spicetify/Themes/text"
 
 if command -v spicetify >/dev/null 2>&1; then
     spicetify config current_theme "" color_scheme "" > /dev/null 2>&1 || true
-    spicetify restore backup apply > /dev/null 2>&1 || true
+    spicetify restore > /dev/null 2>&1 || true
 fi
 
 echo "spicetify-text-omarchy removed; Spotify restored to stock."

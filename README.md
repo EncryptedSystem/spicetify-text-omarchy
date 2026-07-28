@@ -45,8 +45,11 @@ mv ~/.config/omarchy/hooks/theme-set.d/10-spotify-text.sh{.sample,}  # on
 Disabling stops future theme syncs; to also untheme Spotify right away:
 
 ```sh
-spicetify restore backup apply
+spicetify restore
 ```
+
+(Don't use `spicetify restore backup apply` here — that chain re-applies the
+theme at the end. It's for refreshing after Spotify updates, not untheming.)
 
 ## Uninstall
 
