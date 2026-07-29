@@ -17,25 +17,11 @@ if [ -d "$HOME/.local/state/omarchy/current/theme" ]; then
 else
     THEME_DIR="$HOME/.config/omarchy/current/theme"
 fi
-COLORS_FILE="$THEME_DIR/colors.toml"
 
-# Themes set before Omarchy added colors.toml (Jan 2026) keep a frozen copy
-# without it — regenerate it with Omarchy's own tool when available.
-if [ ! -f "$COLORS_FILE" ]; then
-    [ -d "$THEME_DIR" ] ||
-        fail "Omarchy theme not found — is this an Omarchy system?"
-    GEN="$(command -v omarchy-theme-colors-from-alacritty || true)"
-    if [ -z "$GEN" ] && [ -x "$HOME/.local/share/omarchy/bin/omarchy-theme-colors-from-alacritty" ]; then
-        GEN="$HOME/.local/share/omarchy/bin/omarchy-theme-colors-from-alacritty"
-    fi
-    if [ -n "$GEN" ] && [ -f "$THEME_DIR/alacritty.toml" ]; then
-        "$GEN" "$THEME_DIR"
-    fi
-    if [ -f "$COLORS_FILE" ]; then
-        info "Generated colors.toml from the current theme's alacritty.toml"
-    else
-        fail "colors.toml not found in $THEME_DIR — update Omarchy (omarchy-update), run 'omarchy theme set <your-theme>' once, then install again."
-    fi
+# The hook reads colors.toml, or falls back to the alacritty.toml palette on
+# older Omarchy setups — either one will do.
+if [ ! -f "$THEME_DIR/colors.toml" ] && [ ! -f "$THEME_DIR/alacritty.toml" ]; then
+    fail "No theme colors found in $THEME_DIR — is this an Omarchy system?"
 fi
 command -v spicetify >/dev/null 2>&1 ||
     fail "spicetify not installed. See https://spicetify.app/docs/getting-started"

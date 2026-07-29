@@ -10,7 +10,8 @@ the current theme's `colors.toml` every time you run
 
 ## Requirements
 
-- Omarchy 3 or 4 (any version updated since Jan 2026, when themes gained `colors.toml`)
+- Omarchy (any version — reads the theme's `colors.toml`, or the
+  `alacritty.toml` palette on older setups)
 - [spicetify](https://spicetify.app/docs/getting-started) set up for your Spotify install
 
 ## Install
@@ -52,9 +53,6 @@ spotify-text uninstall
   image toggles) can be tweaked in `~/.config/spicetify/Themes/text/user.css`.
 - If Spotify updates break theming, run `spicetify restore backup apply`, then
   re-run the hook (or `omarchy theme set` your current theme again).
-- If the installer says `colors.toml not found`: run `omarchy-update`, then
-  `omarchy theme set <your-theme>` once (regenerates the colors file), then
-  install again.
 
 ## Credits
 
