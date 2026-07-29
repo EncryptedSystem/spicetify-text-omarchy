@@ -5,12 +5,12 @@ Make Spotify follow your [Omarchy](https://omarchy.org) theme, using the
 theme (a minimal, spotify-tui-style look).
 
 A single Omarchy `theme-set` hook regenerates the theme's color scheme from
-`~/.config/omarchy/current/theme/colors.toml` every time you run
+the current theme's `colors.toml` every time you run
 `omarchy theme set <name>` — Spotify just keeps matching.
 
 ## Requirements
 
-- Omarchy
+- Omarchy 3 or 4 (any version updated since Jan 2026, when themes gained `colors.toml`)
 - [spicetify](https://spicetify.app/docs/getting-started) set up for your Spotify install
 
 ## Install
@@ -52,6 +52,9 @@ spotify-text uninstall
   image toggles) can be tweaked in `~/.config/spicetify/Themes/text/user.css`.
 - If Spotify updates break theming, run `spicetify restore backup apply`, then
   re-run the hook (or `omarchy theme set` your current theme again).
+- If the installer says `colors.toml not found`: run `omarchy-update`, then
+  `omarchy theme set <your-theme>` once (regenerates the colors file), then
+  install again.
 
 ## Credits
 

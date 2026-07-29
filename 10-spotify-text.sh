@@ -3,12 +3,17 @@
 # "text" theme (https://github.com/spicetify/spicetify-themes/tree/master/text)
 # using the colors of the current Omarchy theme.
 #
-# Self-contained: reads ~/.config/omarchy/current/theme/colors.toml directly,
+# Self-contained: reads the current Omarchy theme's colors.toml directly,
 # no thpm required (but toggleable with `thpm enable/disable spotify-text`).
 
 set -u
 
-COLORS_FILE="$HOME/.config/omarchy/current/theme/colors.toml"
+# Omarchy >= 4 keeps the current theme in ~/.local/state, 3.x in ~/.config.
+if [ -f "$HOME/.local/state/omarchy/current/theme/colors.toml" ]; then
+    COLORS_FILE="$HOME/.local/state/omarchy/current/theme/colors.toml"
+else
+    COLORS_FILE="$HOME/.config/omarchy/current/theme/colors.toml"
+fi
 THEME_DIR="$HOME/.config/spicetify/Themes/text"
 USER_CSS_URL="https://raw.githubusercontent.com/spicetify/spicetify-themes/master/text/user.css"
 
